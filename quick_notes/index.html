@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Notes — VirtualWorks Task 1</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="Breadcrumb">
+      <a href="../index.html" class="back-link">&larr; Back to Internship Hub</a>
+      <span class="task-badge">Task 1 of 5</span>
+    </nav>
+
+    <header class="page-header">
+      <h1>Quick Notes</h1>
+      <p class="subtitle">Capture thoughts fast. Notes are saved locally in your browser and persist across reloads.</p>
+    </header>
+
+    <main class="main-grid">
+      <section class="card composer-card" aria-labelledby="composer-heading">
+        <h2 id="composer-heading">New Note</h2>
+        <form id="note-form" novalidate>
+          <div class="field-group">
+            <label for="note-input">Note content</label>
+            <textarea
+              id="note-input"
+              name="note"
+              rows="5"
+              maxlength="1000"
+              placeholder="Write a reminder, meeting takeaway, or quick idea..."
+              aria-describedby="note-help note-error"
+              required
+            ></textarea>
+            <div class="field-meta">
+              <span id="note-help" class="help-text">Whitespace-only notes cannot be saved.</span>
+              <span id="char-count" class="char-count" aria-live="polite">0 / 1000</span>
+            </div>
+            <p id="note-error" class="error-message" role="alert" aria-live="assertive" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-note-btn" class="btn btn-primary">Save Note</button>
+            <button type="button" id="clear-input-btn" class="btn btn-ghost">Clear Text</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card notes-section" aria-labelledby="notes-heading">
+        <div class="section-header">
+          <div class="title-with-count">
+            <h2 id="notes-heading">Saved Notes</h2>
+            <span id="notes-count" class="count-pill" aria-live="polite">0</span>
+          </div>
+          <button type="button" id="clear-all-btn" class="btn btn-danger-outline" hidden>Delete All</button>
+        </div>
+
+        <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">&#9998;</div>
+          <h3>No notes yet</h3>
+          <p>Write your first note on the left and click <strong>Save Note</strong> to store it.</p>
+        </div>
+
+        <ul id="notes-list" class="notes-list" aria-label="Saved notes list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
