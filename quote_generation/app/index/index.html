@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Generator — VirtualWorks Task 4</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="Breadcrumb">
+      <a href="../index.html" class="back-link">&larr; Back to Internship Hub</a>
+      <span class="task-badge">Task 4 of 5</span>
+    </nav>
+
+    <header class="page-header">
+      <h1>Quote Generator</h1>
+      <p class="subtitle">Fetch inspiring quotes asynchronously with resilient fallback handling and a browsable history list.</p>
+    </header>
+
+    <main class="main-stack">
+      <section class="card quote-card" aria-labelledby="featured-heading">
+        <div class="quote-top-bar">
+          <h2 id="featured-heading">Featured Quote</h2>
+          <span id="quote-source-badge" class="source-badge">Ready</span>
+        </div>
+
+        <div id="loading-indicator" class="loading-box" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Fetching a fresh quote...</span>
+        </div>
+
+        <blockquote id="quote-display" class="quote-display" aria-live="polite">
+          <p id="quote-text" class="quote-text">Click "Fetch New Quote" to load a quote from the API.</p>
+          <footer id="quote-author" class="quote-author"></footer>
+        </blockquote>
+
+        <p id="api-alert" class="api-alert" role="alert" aria-live="assertive" hidden></p>
+
+        <div class="quote-actions">
+          <button type="button" id="fetch-quote-btn" class="btn btn-primary">Fetch New Quote</button>
+          <button type="button" id="copy-quote-btn" class="btn btn-ghost" disabled>Copy Quote</button>
+        </div>
+      </section>
+
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="history-header">
+          <div class="title-with-count">
+            <h2 id="history-heading">Quote History</h2>
+            <span id="history-count" class="count-pill" aria-live="polite">0</span>
+          </div>
+          <button type="button" id="clear-history-btn" class="btn btn-danger-outline" hidden>Clear History</button>
+        </div>
+
+        <div id="history-empty" class="empty-state">
+          <p>Fetched quotes will appear here so you can revisit or copy them anytime.</p>
+        </div>
+
+        <ol id="history-list" class="history-list" aria-label="Fetched quote history"></ol>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
