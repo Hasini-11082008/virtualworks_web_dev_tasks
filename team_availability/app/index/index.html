@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Availability Tracker — VirtualWorks Task 5</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="Breadcrumb">
+      <a href="../index.html" class="back-link">&larr; Back to Internship Hub</a>
+      <span class="task-badge">Task 5 of 5</span>
+    </nav>
+
+    <header class="page-header">
+      <div>
+        <h1>Team Availability Tracker</h1>
+        <p class="subtitle">Monitor and update teammate availability in real time with live status badges and summary metrics.</p>
+      </div>
+      <button type="button" id="reset-team-btn" class="btn btn-ghost">Reset Statuses</button>
+    </header>
+
+    <section class="summary-grid" aria-label="Team availability summary">
+      <article class="summary-card">
+        <span class="summary-label">Total Members</span>
+        <strong id="count-total" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card is-available">
+        <span class="summary-label">Available</span>
+        <strong id="count-available" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card is-busy">
+        <span class="summary-label">Busy</span>
+        <strong id="count-busy" class="summary-value">0</strong>
+      </article>
+      <article class="summary-card is-away">
+        <span class="summary-label">Away</span>
+        <strong id="count-away" class="summary-value">0</strong>
+      </article>
+    </section>
+
+    <section class="controls-bar" aria-label="Filter team members">
+      <div class="filter-group" role="tablist" aria-label="Filter by availability">
+        <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-btn" data-filter="available" role="tab" aria-selected="false">Available</button>
+        <button type="button" class="filter-btn" data-filter="busy" role="tab" aria-selected="false">Busy</button>
+        <button type="button" class="filter-btn" data-filter="away" role="tab" aria-selected="false">Away</button>
+      </div>
+
+      <div class="search-wrap">
+        <label for="team-search" class="visually-hidden">Search team members</label>
+        <input
+          type="search"
+          id="team-search"
+          placeholder="Search by name or role..."
+          autocomplete="off"
+        />
+      </div>
+    </section>
+
+    <p id="live-announcement" class="visually-hidden" aria-live="polite"></p>
+
+    <main>
+      <div id="empty-filter-state" class="empty-state" hidden>
+        <p>No team members match the current filter.</p>
+      </div>
+
+      <ul id="team-list" class="team-list" aria-label="Team members"></ul>
+    </main>
+  </div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
