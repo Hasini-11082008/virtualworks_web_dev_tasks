@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VirtualWorks Frontend Internship — Portfolio Hub</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="hub-shell">
+    <header class="hero">
+      <span class="eyebrow">VirtualWorks Frontend Internship</span>
+      <h1>5 Frontend Portfolio Tasks</h1>
+      <p class="hero-copy">
+        Built with semantic HTML5, responsive CSS3, and modular vanilla JavaScript. Every task is self-contained, accessible, and tested for edge-case validation.
+      </p>
+    </header>
+
+    <main>
+      <section class="tasks-grid" aria-label="Internship Tasks">
+        <article class="task-card">
+          <div class="card-top">
+            <span class="task-num">Task 1</span>
+            <span class="tech-tag">localStorage</span>
+          </div>
+          <h2>Quick Note Application</h2>
+          <p>Create, persist, and delete quick notes with strict whitespace validation and accessible inline feedback.</p>
+          <ul class="check-list">
+            <li>Rejects empty and whitespace-only notes</li>
+            <li>Persists notes across reloads</li>
+            <li>Individual and bulk note deletion</li>
+          </ul>
+          <a href="./task-1-quick-notes/index.html" class="launch-link">Open Quick Notes &rarr;</a>
+        </article>
+
+        <article class="task-card">
+          <div class="card-top">
+            <span class="task-num">Task 2</span>
+            <span class="tech-tag">Validation &amp; SVG Fallback</span>
+          </div>
+          <h2>User Profile Card Generator</h2>
+          <p>Generate live profile cards from validated Name, Bio, and Image URL inputs with automatic fallback avatars.</p>
+          <ul class="check-list">
+            <li>Validates required fields and URL protocols</li>
+            <li>Local SVG initials fallback when URL is blank</li>
+            <li>Automatic <code>onerror</code> fallback on broken images</li>
+          </ul>
+          <a href="./task-2-profile-card/index.html" class="launch-link">Open Profile Card Generator &rarr;</a>
+        </article>
+
+        <article class="task-card">
+          <div class="card-top">
+            <span class="task-num">Task 3</span>
+            <span class="tech-tag">State Integrity</span>
+          </div>
+          <h2>Coffee Rating Application</h2>
+          <p>Rate house coffee brews from 1 to 5 stars with live averages, vote totals, and anti-double-click protection.</p>
+          <ul class="check-list">
+            <li>Enforces valid 1–5 integer ratings</li>
+            <li>Per-item cooldown prevents rapid click glitches</li>
+            <li>Accurate average &amp; vote summaries</li>
+          </ul>
+          <a href="./task-3-coffee-rating/index.html" class="launch-link">Open Coffee Rating &rarr;</a>
+        </article>
+
+        <article class="task-card">
+          <div class="card-top">
+            <span class="task-num">Task 4</span>
+            <span class="tech-tag">Async Fetch API</span>
+          </div>
+          <h2>Quote Generator with History</h2>
+          <p>Fetch random quotes via <code>async/await</code> with loading states, timeout handling, offline fallback, and history.</p>
+          <ul class="check-list">
+            <li>Loading spinner &amp; error recovery</li>
+            <li>Offline fallback quote bank if API fails</li>
+            <li>Persistent browsable history with copy</li>
+          </ul>
+          <a href="./task-4-quote-generator/index.html" class="launch-link">Open Quote Generator &rarr;</a>
+        </article>
+
+        <article class="task-card">
+          <div class="card-top">
+            <span class="task-num">Task 5</span>
+            <span class="tech-tag">Live Dashboard</span>
+          </div>
+          <h2>Team Availability Tracker</h2>
+          <p>Update teammate availability immediately across Available, Busy, and Away states with real-time summary counts.</p>
+          <ul class="check-list">
+            <li>Instant status badge &amp; metric updates</li>
+            <li>Status filter tabs and live search</li>
+            <li>State persisted across reloads</li>
+          </ul>
+          <a href="./task-5-team-availability/index.html" class="launch-link">Open Team Tracker &rarr;</a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="hub-footer">
+      <p>VirtualWorks Frontend Internship Workspace &middot; Zero external build steps required</p>
+    </footer>
+  </div>
+</body>
+</html>
