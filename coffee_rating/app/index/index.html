@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Rating — VirtualWorks Task 3</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="Breadcrumb">
+      <a href="../index.html" class="back-link">&larr; Back to Internship Hub</a>
+      <span class="task-badge">Task 3 of 5</span>
+    </nav>
+
+    <header class="page-header">
+      <div class="header-copy">
+        <h1>Coffee Rating Bar</h1>
+        <p class="subtitle">Rate our house brews from 1 to 5 stars. Ratings are validated and guarded against accidental double-clicks.</p>
+      </div>
+      <button type="button" id="reset-ratings-btn" class="btn btn-ghost">Reset Ratings</button>
+    </header>
+
+    <section class="summary-bar" aria-label="Rating summary">
+      <div class="summary-card">
+        <span class="summary-label">Coffee Menu</span>
+        <strong id="summary-items" class="summary-value">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Total Votes</span>
+        <strong id="summary-votes" class="summary-value">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Top Rated</span>
+        <strong id="summary-top" class="summary-value">—</strong>
+      </div>
+    </section>
+
+    <p id="feedback-banner" class="feedback-banner" role="status" aria-live="polite" hidden></p>
+
+    <main>
+      <section aria-labelledby="menu-heading">
+        <h2 id="menu-heading" class="visually-hidden">Coffee Items</h2>
+        <div id="coffee-grid" class="coffee-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
