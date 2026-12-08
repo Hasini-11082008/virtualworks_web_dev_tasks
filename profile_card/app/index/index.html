@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card Generator — VirtualWorks Task 2</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="Breadcrumb">
+      <a href="../index.html" class="back-link">&larr; Back to Internship Hub</a>
+      <span class="task-badge">Task 2 of 5</span>
+    </nav>
+
+    <header class="page-header">
+      <h1>User Profile Card Generator</h1>
+      <p class="subtitle">Create and preview a profile card with input validation and automatic fallback avatar handling.</p>
+    </header>
+
+    <main class="main-grid">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Profile Details</h2>
+
+        <form id="profile-form" novalidate>
+          <div class="field-group">
+            <label for="name-input">Full Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="name-input"
+              name="name"
+              maxlength="60"
+              placeholder="e.g., Maya Lin"
+              autocomplete="name"
+              aria-describedby="name-error"
+              required
+            />
+            <p id="name-error" class="error-message" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label for="bio-input">Bio <span class="required">*</span></label>
+            <textarea
+              id="bio-input"
+              name="bio"
+              rows="4"
+              maxlength="240"
+              placeholder="Frontend developer focused on accessible interfaces and design systems."
+              aria-describedby="bio-meta bio-error"
+              required
+            ></textarea>
+            <div id="bio-meta" class="field-meta">
+              <span>5–240 characters</span>
+              <span id="bio-count">0 / 240</span>
+            </div>
+            <p id="bio-error" class="error-message" role="alert" hidden></p>
+          </div>
+
+          <div class="field-group">
+            <label for="avatar-input">Image URL <span class="optional">(optional)</span></label>
+            <input
+              type="url"
+              id="avatar-input"
+              name="avatarUrl"
+              placeholder="https://example.com/avatar.jpg"
+              aria-describedby="avatar-help avatar-error"
+            />
+            <span id="avatar-help" class="help-text">Leave blank or enter an http(s) image URL. Broken URLs fall back safely.</span>
+            <p id="avatar-error" class="error-message" role="alert" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Generate Card</button>
+            <button type="button" id="reset-btn" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card preview-section" aria-labelledby="preview-heading">
+        <div class="preview-header">
+          <h2 id="preview-heading">Profile Card Preview</h2>
+          <span id="avatar-badge" class="status-pill">Fallback Avatar</span>
+        </div>
+
+        <article class="profile-card" aria-live="polite">
+          <div class="card-banner" aria-hidden="true"></div>
+          <div class="avatar-wrapper">
+            <img
+              id="preview-avatar"
+              class="profile-avatar"
+              alt="Profile avatar preview"
+              width="104"
+              height="104"
+            />
+          </div>
+          <div class="profile-body">
+            <h3 id="preview-name" class="profile-name">Alex Rivera</h3>
+            <p id="preview-bio" class="profile-bio">Frontend engineering intern building responsive web applications with semantic HTML, CSS3, and modular JavaScript.</p>
+          </div>
+        </article>
+
+        <p id="preview-notice" class="preview-notice" role="status" aria-live="polite" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
